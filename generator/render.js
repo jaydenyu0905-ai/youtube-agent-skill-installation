@@ -1,0 +1,6 @@
+const{chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const FPS=30;
+(async()=>{const b=await chromium.launch();const mk=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));const f=fs.readFileSync('f.woff2').toString('base64');
+await p.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${f});font-weight:800}</style><canvas width=1080 height=1920></canvas>`);await p.evaluate(()=>document.fonts.load('800 50px B'));await p.addScriptTag({path:'page.js'});return p};
+const p0=await mk(),inf=await p0.evaluate(()=>info());fs.writeFileSync('info.json',JSON.stringify(inf));
+await Promise.all(inf.map(async([k,d])=>{const p=await mk();const o=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-crf','18','-preset','fast','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',k+'.mp4'],{stdio:['pipe',1,2]});
+for(let i=0;i<Math.round(d*FPS);i++){const s=await p.evaluate(([k,t])=>frame(k,t),[k,i/FPS]);if(!o.stdin.write(Buffer.from(s,'base64')))await new Promise(r=>o.stdin.once('drain',r))}o.stdin.end();await new Promise(r=>o.on('close',r));console.log(k,d)}));await b.close()})()
