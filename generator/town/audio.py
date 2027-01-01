@@ -32,8 +32,10 @@ for n,t in I['fx']:
     if n=='bonk':u=U(.5);add(voice,t,np.sin(2*np.pi*(190*u-90*u*u))*np.exp(-u*11)+.4*np.sin(2*np.pi*610*u)*np.exp(-u*30),.6)
     if n=='gulp':u=U(.3);add(voice,t,np.sin(2*np.pi*(150*u+500*u*u))*np.sin(np.pi*u/.3),.35)
     if n=='fall':u=U(2.2);add(voice,t,np.sin(2*np.pi*np.cumsum(900*np.exp(-u*1.05)*(1+.02*np.sin(2*np.pi*7*u)))/sr)*np.sin(np.pi*u/2.2)**.6,.13)
+    if n=='purr':u=U(3.6);add(voice,t,rng.standard_normal(len(u))*.15*(1+np.sin(2*np.pi*24*u))*np.sin(np.pi*u/3.6)+.5*np.sin(2*np.pi*52*u)*(1+np.sin(2*np.pi*24*u))*np.sin(np.pi*u/3.6),.3)
     if n=='quake':u=U(3.4);r=np.convolve(rng.standard_normal(len(u)),np.ones(260)/16,'same');add(voice,t,r*np.sin(np.pi*u/3.4),.35)
     if n=='mom':babble(t,t+4.2,9,9,2.4)
+    if n=='kiwi':babble(t,t+1.6,5,5,2)
     if n=='momtalk':babble(t,t+2.2,20,20,1.5)
 b=60/I['bpm'];prog=[(0,4,7),(-3,0,4),(5,9,12),(7,11,14)];i=0;R=I['root']
 while i*b/2<D:

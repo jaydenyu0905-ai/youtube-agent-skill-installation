@@ -1,8 +1,3 @@
-const FOLK={gus:{skin:'#E3A07A',body:'#3D5BC4',leg:'#27336B',hat:'top',stache:true,hc:'#6B3E26',pitch:.75},pip:{skin:'#8C5A3C',body:'#F0703A',leg:'#40518A',hair:'puffs',hc:'#241815',pitch:1.5},
- flo:{skin:'#F0BE98',body:'#D8447A',leg:'#4A2B5C',hair:'curl',hc:'#B4552B',pitch:1.25},bo:{skin:'#A56B45',body:'#2E8B6F',leg:'#1F3E46',hat:'cap',hc:'#E0A72E',pitch:.85},
- hush:{skin:'#D99B74',body:'#7A4FB5',leg:'#33264F',hair:'bun',hc:'#5A5F6E',glasses:true,pitch:1.35},lenny:{skin:'#F0BE98',body:'#E2573F',leg:'#2D3E66',hair:'flat',hc:'#3A2A22',stripe:'#FFE3C2',pitch:1},
- mom:{skin:'#F0BE98',body:'#1F8C96',leg:'#3B2F55',hair:'curl',hc:'#3A2A22',pitch:1.3},cat:{kind:'cat',body:'#33303F',belly:'#CFC8D8',pitch:1.6}};
-const pick=o=>Object.fromEntries(Object.entries(o).map(([k,at])=>[k,{...FOLK[k],at}]));
 STORIES['yap-town-mayor']={root:55,bpm:118,pal:{sky:'#FFD49A',sun:'#FFF1C4',hill:'#E9B878',ground:'#7DAE5C',path:'#D9B27A',houses:['#F6EBD2','#E98F6B','#8FBFB5','#F2C14E'],roofs:['#A8453A','#5B4A7A','#2F6671']},tower:{x:-560,h:1500},skip:[-2,-1,0,1],
 cast:pick({gus:{x:0,on:true},pip:{x:150,s:.35},flo:{x:-330,s:.9},bo:{x:330,s:1}}),shots:[
 {d:3.8,cap:'In this town, every word makes you bigger.',cam:{fit:'gus',px:560,max:2.8,dx:0},a:{gus:{s:[1,1.7],yap:true,mood:'happy'}}},
